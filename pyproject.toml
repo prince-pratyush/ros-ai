@@ -9,6 +9,7 @@ dependencies = ["pyyaml"]
 dev = ["pytest"]
 mac = ["mlx", "mlx-lm"]
 modal = ["modal"]
+aws = ["boto3"]
 langsmith = ["langsmith"]
 
 [build-system]
@@ -19,7 +20,7 @@ build-backend = "setuptools.build_meta"
 where = ["src"]
 
 [tool.setuptools.package-data]
-rosai = ["*.csv"]
+rosai = ["*.csv", "container/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -41,11 +41,26 @@ def main(argv: list[str] | None = None) -> None:
     score_command.add_argument("--config")
     score_command.add_argument("--upload-langsmith", action="store_true")
 
+    aws_command = commands.add_parser(
+        "sagemaker", help="price a SageMaker job, and start it only with --launch"
+    )
+    aws_command.add_argument("--config", required=True)
+    aws_command.add_argument("--pack", default="packs/legal.yaml")
+    aws_command.add_argument("--role", help="ARN of the SageMaker execution role")
+    aws_command.add_argument("--bucket", help="S3 bucket for code, checkpoints and results")
+    aws_command.add_argument("--adapter-job", help="score the adapter this train job made")
+    aws_command.add_argument("--resume-job", help="continue a train job that stopped early")
+    aws_command.add_argument("--launch", action="store_true", help="start it; costs money")
+
     args = parser.parse_args(argv)
     if args.command == "prepare":
         _prepare(args.pack, args.config, args.categories)
     elif args.command == "train":
         _train(args.pack, args.config, args.dest, hand=args.hand)
+    elif args.command == "sagemaker":
+        from rosai.sagemaker import run
+
+        run(args)
     else:
         _score(
             args.pack,

@@ -105,6 +105,29 @@ def prepare(
     )
 
 
+def split_rows(
+    pack: Pack,
+    *,
+    categories: tuple[str, ...],
+    archive: bytes | None = None,
+    cache_dir: str | Path | None = None,
+    read=None,
+) -> dict[str, tuple]:
+    """Clause rows by split. dev is carved from train exactly as prepare() does it."""
+    _require_known(categories)
+    rows = _rows(
+        pack, archive=archive, cache_dir=cache_dir, read=read, categories=categories
+    )
+    pool = sorted({row[0] for row in rows if row[1] == "train"})
+    count = int(len(pool) * pack.dev_fraction)
+    dev = set(pool[-count:]) if count else set()
+    return {
+        "train": tuple(r for r in rows if r[1] == "train" and r[0] not in dev),
+        "dev": tuple(r for r in rows if r[0] in dev),
+        "held_out": tuple(r for r in rows if r[1] == "test"),
+    }
+
+
 def _rows(
     pack: Pack,
     *,

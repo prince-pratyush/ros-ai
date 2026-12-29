@@ -1,0 +1,65 @@
+# One epoch over every clause, plus as many nones.
+job: train
+model:
+  id: Qwen/Qwen3-4B-Instruct-2507
+  revision: cdbee75f17c01a7cc42f958dc650907174af0554
+  max_seq_length: 4096
+seed: 3407
+region: ap-southeast-2
+instance: ml.g5.2xlarge
+max_runtime_seconds: 25200
+max_usd: 14
+dev_limit: 400
+epochs: 1
+batch_size: 2
+accumulate: 8
+lora_r: 16
+lora_alpha: 32
+learning_rate: 2.0e-4
+checkpoint_every: 100
+cells:
+  window_chars: 9000
+  overlap_chars: 1200
+  nones_per_clause: 1.0
+categories:
+  - Document Name
+  - Parties
+  - Agreement Date
+  - Effective Date
+  - Expiration Date
+  - Renewal Term
+  - Notice Period To Terminate Renewal
+  - Governing Law
+  - Most Favored Nation
+  - Non-Compete
+  - Exclusivity
+  - No-Solicit Of Customers
+  - Competitive Restriction Exception
+  - No-Solicit Of Employees
+  - Non-Disparagement
+  - Termination For Convenience
+  - Rofr/Rofo/Rofn
+  - Change Of Control
+  - Anti-Assignment
+  - Revenue/Profit Sharing
+  - Price Restrictions
+  - Minimum Commitment
+  - Volume Restriction
+  - Ip Ownership Assignment
+  - Joint Ip Ownership
+  - License Grant
+  - Non-Transferable License
+  - Affiliate License-Licensor
+  - Affiliate License-Licensee
+  - Unlimited/All-You-Can-Eat-License
+  - Irrevocable Or Perpetual License
+  - Source Code Escrow
+  - Post-Termination Services
+  - Audit Rights
+  - Uncapped Liability
+  - Cap On Liability
+  - Liquidated Damages
+  - Warranty Duration
+  - Insurance
+  - Covenant Not To Sue
+  - Third Party Beneficiary
